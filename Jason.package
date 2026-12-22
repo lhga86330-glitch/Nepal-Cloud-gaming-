@@ -1,0 +1,12 @@
+{
+  "name": "nepal-universal-cloud-gaming",
+  "version": "1.0.0",
+  "description": "Nepal Universal Cloud Gaming Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
