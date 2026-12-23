@@ -25,3 +25,12 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("Server started on port " + PORT);
 });
+app.get("/gpu-status", (req, res) => {
+  res.json({
+    gpu_status: "not_connected",
+    gpu_name: null,
+    gaming_host: "not_ready",
+    message: "Waiting for GPU gaming host"
+  });
+});
+
