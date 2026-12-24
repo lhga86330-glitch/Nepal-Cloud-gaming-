@@ -1,15 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nepal Universal Cloud Gaming</title>
+  <style>
+    body {
+      margin: 0;
+      background: #080d19;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 35px 15px;
+    }
+    h1 { color: #00e5ff; }
+    .panel {
+      max-width: 420px;
+      margin: 25px auto;
+      padding: 22px;
+      background: #151f32;
+      border-radius: 15px;
+    }
+    button {
+      padding: 14px 25px;
+      border: 0;
+      border-radius: 8px;
+      background: #00cfff;
+      color: #00121a;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .status { color: #ffcc66; }
+  </style>
 </head>
 <body>
   <h1>🎮 NEPAL UNIVERSAL CLOUD GAMING</h1>
-  <p>Your gaming world starts here!</p>
-  <button onclick="alert('Gaming dashboard is ready!')">
-    START GAMING
-  </button>
+  <h2>Gaming Dashboard</h2>
+
+  <div class="panel">
+    <h3>GPU Server Connection</h3>
+    <p id="gpu" class="status">Checking GPU...</p>
+    <p id="name">GPU Name: Unknown</p>
+    <p id="host">Gaming Host: Not Ready</p>
+    <button onclick="checkGPU()">CHECK SERVER</button>
+  </div>
+
+  <script>
+    async function checkGPU() {
+      try {
+        const response = await fetch('/gpu-status');
+        const data = await response.json();
+        document.getElementById('gpu').textContent =
+          'GPU Status: ' + data.gpu_status;
+        document.getElementById('name').textContent =
+          'GPU Name: ' + (data.gpu_name || 'Not connected');
+        document.getElementById('host').textContent =
+          'Gaming Host: ' + data.gaming_host;
+      } catch (error) {
+        document.getElementById('gpu').textContent =
+          'Server connection failed';
+      }
+    }
+    checkGPU();
+  </script>
 </body>
 </html>
+
